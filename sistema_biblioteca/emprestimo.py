@@ -50,13 +50,12 @@ def abrir_cadastro_emprestimo(parent,):
     janela_cad.geometry("550x400")
     janela_cad.configure(bg="lightgray")
     
+    tk.Label(janela_cad, text="Data do empréstimo", font=("Arial", 10),bg="lightgray").pack(pady=10)
+    tk.Label(janela_cad, text=data_formatada, font=("Arial", 10),bg="lightgray").pack(pady=10)
+
     tk.Label(janela_cad, text="data de devolução", font=("Arial", 10),bg="lightgray").pack(pady=10)
     ent_data = tk.Entry(janela_cad, width=30)
     ent_data.pack(pady=5)
-
-    tk.Label(janela_cad, text="data do emprestimo", font=("Arial", 10),bg="lightgray").pack(pady=10)
-    ent_data2 = ttk.Combobox(janela_cad, width=30, values=data_formatada, state="readonly")
-    ent_data2.pack(pady=5)
 
     # Buscamos as categorias do banco
     lista_livros = obter_livros() # Formato: [(1, 'Eletrônicos'), (2, 'Móveis')]
@@ -88,7 +87,7 @@ def abrir_cadastro_emprestimo(parent,):
 
         dias = (dt_dev - dt_for).days
 
-        data_emprestimo = ent_data2.get()
+        data_emprestimo = data_formatada
 
         if tipo_usuario == 'Professor':
             if dias > 30:

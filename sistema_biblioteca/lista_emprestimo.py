@@ -23,6 +23,7 @@ def abrir_cadastro(parent, id_emprestimo=None):
         conn = conectar()
         cursor = conn.cursor()
         cursor.execute("SELECT nome_usuario,data_emprestimo,data_devolucao,nome_livro,status_emprestimo FROM emprestimo WHERE id_emprestimo = ?", ( id_emprestimo,))
+        cursor.execute("SELECT id_livro FROM livro WHERE id_livro = ?", ( id_emprestimo,))
         resultado = cursor.fetchone()
         
         conn.close()
