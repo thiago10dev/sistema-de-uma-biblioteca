@@ -52,7 +52,7 @@ root.config(padx=20, pady=20)
 # --- ELEMENTOS DA TELA ---
  
 # Linha 0: Nome
-tk.Label(root, text="Ususario:").grid(row=0, column=0, sticky="w", pady=5)
+tk.Label(root, text="Usuario:").grid(row=0, column=0, sticky="w", pady=5)
 entry_login = tk.Entry(root, width=30, bg="lightgray")
 entry_login .grid(row=0, column=1, pady=5)
  
